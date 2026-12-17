@@ -1,0 +1,17 @@
+{
+  "host": "127.0.0.1",
+  "port": 4310,
+  "uiPort": 4311,
+  "project": "Demo Project",
+  "environment": "local",
+  "dataDir": "var",
+  "allowWrites": false,
+  "targetUrl": "",
+  "credentialsFile": "var/credentials.dpapi",
+  "integrations": {
+    "timeoutMs": 10000,
+    "ai": {},
+    "jira": {},
+    "wiki": {}
+  }
+}

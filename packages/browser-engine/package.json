@@ -1,0 +1,15 @@
+{
+  "name": "@toto/browser-engine",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Isolated Toto Playwright locator and control helpers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "peerDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Toto">
+ <defs>
+  <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#bdffcb"/><stop offset="1" stop-color="#56dfb6"/></linearGradient>
+  <linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#b4a2ff"/><stop offset="1" stop-color="#6e49d8"/></linearGradient>
+ </defs>
+ <g stroke="#242144" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#47c49e" d="M53 147Q6 119 10 141Q14 167 49 170M86 160C80 221 115 225 124 205L143 166M162 161Q166 209 201 192Q210 186 187 154"/>
+  <path fill="url(#mint)" d="M59 161C12 210 54 239 82 210L107 171M144 159C119 231 185 245 184 203Q183 177 171 163"/>
+  <path fill="#ffda80" d="M32 147C43 194 130 214 181 168L178 132Z"/>
+  <path fill="url(#shell)" d="M30 146C29 95 59 54 108 54C153 54 182 91 179 151Q106 191 30 146Z"/>
+  <path stroke="#533eaa" stroke-width="5" fill="none" d="M66 61L79 82L60 122L33 127M79 82L118 79L136 54M60 122L79 150L70 163M79 150L119 145"/>
+  <path fill="#fff2bb" d="M27 139Q79 164 150 144L153 163Q90 186 27 157Q17 150 27 139Z"/>
+  <path fill="none" stroke="white" stroke-width="11" d="M76 111L88 123L113 95"/>
+  <path fill="url(#mint)" d="M126 120C126 80 147 47 188 47C226 47 244 76 242 108C258 140 237 171 187 175C146 177 114 156 126 120Z"/>
+  <path stroke="#fff" stroke-width="7" opacity=".8" d="M152 80Q158 69 172 66"/>
+  <path fill="none" stroke-width="6" d="M184 137Q194 149 206 135"/>
+ </g>
+ <g fill="#242144"><ellipse cx="162" cy="116" rx="10" ry="14"/><ellipse cx="221" cy="110" rx="9" ry="13"/></g>
+ <g fill="#fff"><circle cx="165" cy="111" r="4"/><circle cx="224" cy="105" r="3.7"/></g>
+ <g fill="#ff9797"><ellipse cx="149" cy="137" rx="11" ry="6"/><ellipse cx="229" cy="129" rx="9" ry="5"/></g>
+ <path fill="#ffdb70" stroke="#242144" stroke-width="5" stroke-linejoin="round" d="M56 18Q58 39 76 41Q58 44 55 62Q52 44 34 42Q52 39 56 18Z"/>
+</svg>
