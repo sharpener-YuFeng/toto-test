@@ -50,7 +50,8 @@ async function app(t, extra = {}) {
       const response = await new Promise((resolve, reject) => {
         const req = http.request(base + '/api/' + route, {
           headers, agent: false, method: data ? 'POST' : 'GET',
-          signal: AbortSignal.timeout(15000),
+          // A credential update can read, seal and reopen DPAPI data in separate processes.
+          signal: AbortSignal.timeout(data?.action === 'credentials' ? 150000 : 15000),
         }, resolve);
         req.on('error', reject);
         req.end(JSON.stringify(data));
