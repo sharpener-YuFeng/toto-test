@@ -26,7 +26,8 @@ jobs:
       - run: npx playwright install chromium
         if: runner.os != 'Linux'
       - run: npm run build
-      - run: npm test
+      - name: Run regression suite with bounded browser concurrency
+        run: node --test --test-concurrency=2 "test/public/*.test.js"
       - run: npm run smoke
       - name: Verify dashboard in WebKit
         if: runner.os == 'macOS'

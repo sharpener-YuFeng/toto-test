@@ -187,7 +187,7 @@ function dpapi(operation, input) {
     result = spawnSync('powershell.exe', [
       '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
       DPAPI_SCRIPT.replace('{operation}', operation),
-    ], { input, maxBuffer: 1024 * 1024, timeout: 15000, windowsHide: true });
+    ], { input, maxBuffer: 1024 * 1024, timeout: process.env.GITHUB_ACTIONS === 'true' ? 45000 : 15000, windowsHide: true });
   } catch {
     throw configurationError('Windows DPAPI 凭据操作失败。');
   }

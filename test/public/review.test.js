@@ -301,6 +301,6 @@ test('workbench submits a manual review and downloads a real PDF without executi
   assert.match(file.suggestedFilename(), /^toto-review-.*\.pdf$/);
   assert.equal((await readFile(await file.path())).subarray(0, 5).toString(), '%PDF-');
   await page.getByRole('button', { name: '查看台账问题' }).click();
-  await expect(page.getByRole('heading', { name: concern.title })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('heading', { name: concern.title, level: 2, exact: true })).toBeVisible({ timeout: 15000 });
   assert.equal(pageError, undefined);
 });

@@ -46,13 +46,20 @@ async function app(t, extra = {}) {
       connection: 'close',
     };
     async function request(route, data, status = 200) {
-      const response = await fetch(base + '/api/' + route, {
-        headers,
-        method: data ? 'POST' : 'GET',
-        body: JSON.stringify(data),
+      // The same port is rebound during recovery. Don't reuse a pre-restart socket.
+      const response = await new Promise((resolve, reject) => {
+        const req = http.request(base + '/api/' + route, {
+          headers, agent: false, method: data ? 'POST' : 'GET',
+          signal: AbortSignal.timeout(15000),
+        }, resolve);
+        req.on('error', reject);
+        req.end(JSON.stringify(data));
       });
-      const value = await response.json();
-      assert.equal(response.status, status, JSON.stringify(value).slice(0, 240));
+      let text = '';
+      response.setEncoding('utf8');
+      for await (const chunk of response) text += chunk;
+      const value = JSON.parse(text);
+      assert.equal(response.statusCode, status, text.slice(0, 240));
       return value;
     }
     const call = (route, action, input = {}, status) => request(route, { action, input }, status);
